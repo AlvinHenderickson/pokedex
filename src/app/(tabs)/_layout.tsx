@@ -1,60 +1,38 @@
-import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useColorScheme } from "@/hooks/use-color-scheme";
+import { Tabs } from "expo-router";
 
 export default function TabsLayout() {
-  const colorScheme = useColorScheme() ?? 'light';
-
   return (
     <Tabs
       screenOptions={{
-        headerTitleAlign: 'center',
-        headerStyle: {
-          backgroundColor: '#EF4444',
-          elevation: 0,
-          shadowOpacity: 0,
-        },
-        headerTintColor: '#FFFFFF',
-        headerTitleStyle: {
-          fontWeight: 'bold',
-          color: '#FFFFFF',
-        },
-        tabBarActiveTintColor: '#EF4444',
-        tabBarInactiveTintColor: '#6B7280',
+        headerShown: false,
+        tabBarActiveTintColor: '#007AFF',
+        tabBarInactiveTintColor: '#8E8E93',
         tabBarStyle: {
-          position: 'absolute',
-          left: 16,
-          right: 16,
-          bottom: 16,
-          borderRadius: 28,
-          height: 76,
-          backgroundColor: colorScheme === 'dark' ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.88)',
-          borderTopWidth: 0,
-          shadowColor: '#000',
-          shadowOpacity: 0.08,
-          shadowRadius: 24,
-          shadowOffset: { width: 0, height: 10 },
-          elevation: 10,
-        },
-        tabBarItemStyle: {
-          borderRadius: 20,
-          marginVertical: 10,
+          backgroundColor: '#FFFFFF',
+          borderTopWidth: 1,
+          borderTopColor: '#E0E0E0',
+          elevation: 8,
+          height: 60,
         },
         tabBarLabelStyle: {
-          fontWeight: '600',
-          marginBottom: 8,
+          fontSize: 11,
+          fontWeight: '500',
+          marginBottom: 6,
+        },
+        tabBarIconStyle: {
+          marginTop: 4,
         },
       }}
     >
       <Tabs.Screen
         name="index"
-        options={{ href: null }}  // hides it from the tab bar
+        options={{ href: null }}
       />
       <Tabs.Screen
         name="pokedex"
         options={{
           title: 'Pokedex',
-          headerShown: false,
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="list" color={color} size={size} />
           ),
@@ -64,13 +42,11 @@ export default function TabsLayout() {
         name="favorites"
         options={{
           title: 'Favorites',
-          headerShown: false,
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="heart" color={color} size={size} />
+            <Ionicons name="heart-outline" color={color} size={size} />
           ),
         }}
       />
-      
     </Tabs>
   );
 }
